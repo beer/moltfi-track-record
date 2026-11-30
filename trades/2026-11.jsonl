@@ -1,0 +1,2 @@
+{"type":"correction","key":"k:f8d2379fdf1fc39f","corrects":"pre-public","serial":111,"runner":"Schooner","ts_utc":"2026-11-30T20:16:14.358Z","exit":27157.75,"reason":"market","r_multiple":0.8525,"pairing":"signal","cause":"manual_exit_book_lost","issue":2578}
+{"type":"correction","key":"k:d341ed0bfa712822","corrects":"pre-public","serial":112,"runner":"Schooner","ts_utc":"2026-11-30T21:01:12.895Z","exit":27038.5,"reason":"market","r_multiple":0.0234,"pairing":"signal","cause":"manual_exit_book_lost","issue":2578}

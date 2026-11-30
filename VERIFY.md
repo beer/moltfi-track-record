@@ -45,3 +45,42 @@
 4. **Versions came first.** For every `entry`, a `version` line naming its
    `strategy_id` appears in `versions.jsonl` with `effective_utc` at or
    before the entry's `ts_order_utc`.
+
+5. **Late corrections to `pre-public/`.** `pre-public/` never changes. When
+   the exit of a pre-public entry happened before the public start but was
+   missing from `pre-public/trades.jsonl`, it is published later as ONE
+   `correction` line in `trades/YYYY-MM.jsonl` (the month it was written):
+
+   ```json
+   {"type":"correction","key":"k:...","corrects":"pre-public","serial":111,
+    "runner":"...","ts_utc":"...","exit":0.0,"reason":"market",
+    "r_multiple":0.0,"pairing":"signal",
+    "cause":"manual_exit_book_lost","issue":2578}
+   ```
+
+   - `corrects` = `pre-public`; `serial` = the pre-public entry it closes
+     (a filled entry with no exit in `pre-public/trades.jsonl`)
+   - `ts_utc`, `exit`, `reason`, `r_multiple`, `pairing` mean exactly what
+     they mean on an `exit` line: `exit` = the average price of every fill
+     that closed the position, `ts_utc` = the last of them, `r_multiple` =
+     (exit - entry) x direction / |entry - stop| from the pre-public entry
+   - `cause` is a fixed code and `issue` the internal ticket that documents
+     it. `manual_exit_book_lost` (2578): the runner lost its position book
+     and a person closed its open position by hand, on the runner's own
+     account.
+
+   A serial is corrected at most once, and never one that already has an
+   exit. Correction lines are not entries or exits, so the serial checks
+   above ignore them:
+
+   ```sh
+   pre=pre-public/trades.jsonl
+   cat trades/*.jsonl | jq -r 'select(.type=="correction") | .serial' \
+     | sort -n | uniq -d | sed 's/^/CORRECTED TWICE: /'
+   for s in $(cat trades/*.jsonl | jq -r 'select(.type=="correction") | .serial'); do
+     jq -e --argjson s "$s" 'select(.type=="entry" and .serial==$s
+       and .status=="filled")' "$pre" >/dev/null || echo "NO ENTRY: $s"
+     jq -e --argjson s "$s" 'select(.type=="exit" and .serial==$s)' \
+       "$pre" >/dev/null && echo "ALREADY CLOSED: $s"
+   done
+   ```
