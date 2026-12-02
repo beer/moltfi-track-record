@@ -42,3 +42,4 @@
 {"type":"exit","serial":20,"key":"x:12b00de74965440b","runner":"Galleon","ts_utc":"2026-12-02T21:01:09.345Z","exit":27396.0,"reason":"stop","r_multiple":-0.999,"pairing":"signal"}
 {"type":"exit","serial":21,"key":"x:c594b5420e984412","runner":"Schooner","ts_utc":"2026-12-02T21:03:35.687Z","exit":27379.75,"reason":"stop","r_multiple":-1.001,"pairing":"signal"}
 {"type":"exit","serial":22,"key":"x:18ff1ce2789446b9","runner":"Frigate","ts_utc":"2026-12-02T21:05:00.488Z","exit":27372.75,"reason":"stop","r_multiple":-1.001,"pairing":"signal"}
+{"type":"entry","serial":23,"key":"e:fe7f8e72a528dc75","runner":"Frigate","strategy_id":837,"spec_hash":"9beaf219d8638ae1aea609cac6ef5db888ba44ff7518aa97722f64397e0281ad","git_sha":"f7da367af680c0f0884a454edffe1fc0525d82e5","symbol":"MNQZ6","ts_order_utc":"2026-12-02T23:15:08.461Z","pairing":"signal","commit":"6af9b83be04f7f05d7edb09b014c7ca6c88598f51e984cb0d784b86f047aa3f4"}

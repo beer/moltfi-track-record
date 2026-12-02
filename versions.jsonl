@@ -30,3 +30,4 @@
 {"type":"code","key":"c:5cdd54f4148cc616","runner":"Ballast","git_sha":"f7da367af680c0f0884a454edffe1fc0525d82e5","process_started_utc":"2026-12-01T23:09:59.000Z"}
 {"type":"code","key":"c:c33269e92389f2b4","runner":"Galleon","git_sha":"f7da367af680c0f0884a454edffe1fc0525d82e5","process_started_utc":"2026-12-01T23:09:59.000Z"}
 {"type":"code","key":"c:d9e24b2257540d2f","runner":"Frigate","git_sha":"f7da367af680c0f0884a454edffe1fc0525d82e5","process_started_utc":"2026-12-01T23:09:59.000Z"}
+{"type":"format","key":"f:508e9733dc508cbb","from_serial":23,"commit_reveal":true,"effective_utc":"2026-12-02T23:15:20.874Z"}
