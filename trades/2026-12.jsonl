@@ -38,3 +38,5 @@
 {"type":"exit","serial":15,"key":"x:af18ba19344e85f4","runner":"Frigate","ts_utc":"2026-12-02T21:00:11.872Z","exit":27413.5,"reason":"market","r_multiple":0.1896,"pairing":"signal"}
 {"type":"exit","serial":17,"key":"x:61b27c678e384a81","runner":"Schooner","ts_utc":"2026-12-02T21:00:11.874Z","exit":27412.5,"reason":"market","r_multiple":0.2514,"pairing":"signal"}
 {"type":"exit","serial":16,"key":"x:e0b014c099637b0f","runner":"Galleon","ts_utc":"2026-12-02T21:00:11.874Z","exit":27412.75,"reason":"market","r_multiple":0.1882,"pairing":"signal"}
+{"type":"exit","serial":19,"key":"x:0ba170c436fe49a1","runner":"Frigate","ts_utc":"2026-12-02T21:01:08.847Z","exit":27397.25,"reason":"stop","r_multiple":0.0,"pairing":"signal"}
+{"type":"exit","serial":20,"key":"x:12b00de74965440b","runner":"Galleon","ts_utc":"2026-12-02T21:01:09.345Z","exit":27396.0,"reason":"stop","r_multiple":-0.999,"pairing":"signal"}
