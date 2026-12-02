@@ -118,3 +118,28 @@ next to the runners' trades:
   ```
 
   The value for a key is its latest `corrects` line, else the original.
+
+## Committed entries (commit -> reveal)
+
+From the serial named by the one `format` line in `versions.jsonl`
+(`{"type":"format","from_serial":N,"commit_reveal":true,...}`), an `entry`
+line no longer shows the trade while it can still be acted on. It carries
+`serial`, `runner`, `strategy_id`, `spec_hash`, `git_sha`, `symbol`,
+`ts_order_utc`, `pairing` and `commit` — but no `side`, `entry`, `stop`,
+`target`, `levels` or `status`. Entries before serial N stay as published.
+
+Those six values are published in a `reveal` line with the same `serial`:
+
+- for a filled entry, right before its `exit` line, in the same commit;
+- for a `not_filled` or `rejected` entry, right after the entry line.
+
+`reveal` — `serial`, `side`, `entry`, `stop`, `target`, `levels`, `status`
+(each meaning what it means on a plaintext entry), `nonce` (64 hex) and
+`preimage`:
+
+    tr1|serial|side|entry|stop|target|levels|status|nonce
+
+numbers written exactly as in the line, a null as `-`. The entry's
+`commit` is the SHA-256 (hex) of the preimage's UTF-8 bytes, with no
+newline. The commit was published first, so the revealed values cannot
+have been chosen after the outcome was known. See `VERIFY.md` §6.

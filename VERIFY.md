@@ -110,3 +110,37 @@ The `market/` files are covered by the daily manifests like every other
 file (step 3 above). Their closes come from our own feed, not from the
 exchange: compare them with any public daily chart of the same contract;
 they should be close to, but not always equal to, the official settlement.
+
+6. **Commit -> reveal entries.** From the `format` line's `from_serial`
+   on, an `entry` carries a `commit` and its values come later in a
+   `reveal` line with the same serial. The SHA-256 of the reveal's
+   `preimage` must equal the entry's `commit`. For one serial (here 18):
+
+   ```sh
+   jq -j 'select(.type=="reveal" and .serial==18).preimage' trades/*.jsonl | sha256sum
+   jq -r 'select(.type=="entry" and .serial==18).commit' trades/*.jsonl
+   ```
+
+   For every reveal, the commit must match and the preimage must spell
+   the reveal's own fields (`tr1|serial|side|entry|stop|target|levels|status|nonce`,
+   a null as `-`):
+
+   ```sh
+   for s in $(cat trades/*.jsonl | jq -r 'select(.type=="reveal") | .serial'); do
+     got=$(jq -j --argjson s "$s" 'select(.type=="reveal" and .serial==$s).preimage' \
+       trades/*.jsonl | sha256sum | cut -d' ' -f1)
+     want=$(jq -r --argjson s "$s" 'select(.type=="entry" and .serial==$s).commit' \
+       trades/*.jsonl)
+     [ "$got" = "$want" ] || echo "COMMIT MISMATCH: $s"
+   done
+   cat trades/*.jsonl | jq -r 'def n: if . == "-" then null else tonumber end;
+     select(.type=="reveal") | (.preimage | split("|")) as $p
+     | select($p[0] != "tr1" or ($p[1] | tonumber) != .serial
+         or $p[2] != .side or ($p[3] | n) != .entry or ($p[4] | n) != .stop
+         or ($p[5] | n) != .target or $p[6] != .levels or $p[7] != .status
+         or $p[8] != .nonce)
+     | "PREIMAGE != FIELDS: \(.serial)"'
+   ```
+
+   A filled entry with no reveal yet is a position still open. Every
+   `exit` of a committed entry comes after its reveal.
