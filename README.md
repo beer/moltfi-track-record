@@ -70,3 +70,51 @@ separate from `trades/`, and `pre-public/versions.jsonl` the versions in
 effect over that history. Neither file changes after it is published.
 
 See `VERIFY.md` to check the record yourself.
+
+## Market closes (`market/`)
+
+`market/YYYY-MM.jsonl` (by trade-date month) holds one `close` line per CME
+trade date per contract, for drawing a "buy & hold 1 contract" reference
+next to the runners' trades:
+
+```json
+{"type":"close","key":"m:2026-12-01:MNQZ6","trade_date":"2026-12-01","symbol":"MNQZ6","close":27544.5,"last_bar_et":"16:59","source":"moltfi-rithmic-1m"}
+```
+
+- `close` is the close of the LAST 1-minute bar of the session in our own
+  market data feed (`source` `moltfi-rithmic-1m`): the last bar that opened
+  before 17:00 New York time. It is **not** the exchange's official
+  settlement price, and can differ from it.
+- A session runs from 18:00 New York time on the previous day to 17:00 on
+  `trade_date` (Sunday evening belongs to Monday). `last_bar_et` is the
+  New York open time of the bar used; on an early close it is earlier
+  (e.g. `12:59`).
+- No session (weekend, holiday) = no line.
+- A date is written only once its session is complete: the front contract
+  has a bar that opened at most 5 minutes before the expected session end
+  (17:00 New York time, or the exchange's early close). On a contract's
+  expiry day (it stops trading at 09:30 New York time) completeness is
+  judged on the next contract; the expiring one still gets its line, with
+  its own last bar (e.g. `09:30`). A date our feed missed stays without a
+  line until the data is repaired.
+- `symbol` is the exact contract (e.g. `MNQZ6`), as on the `entry` lines.
+  Every trade date has the front contract of each instrument traded, plus
+  every contract an entry used that day. In each roll window (from the
+  Monday of the week of the expiry month's second Thursday through the
+  expiry, its third Friday) both the expiring and the next contract are
+  written.
+- Prices are **not back-adjusted**. To chain a buy-and-hold line across a
+  roll, add the daily change of ONE contract at a time:
+  change on day d = close(symbol, d) - close(symbol, previous day of the
+  same symbol), and switch to the next contract on a day both contracts
+  have lines (both days of that change come from the new contract).
+- Lines are only appended. A close is never rewritten: when a later
+  recheck of the last days computes a different value, a correction line
+  is appended, with `key` = the original key + `#c1`, `#c2`, ... and
+  `corrects` = the original key:
+
+  ```json
+  {"type":"close","key":"m:2026-12-01:MNQZ6#c1","corrects":"m:2026-12-01:MNQZ6","trade_date":"2026-12-01","symbol":"MNQZ6","close":27545.0,"last_bar_et":"16:59","source":"moltfi-rithmic-1m"}
+  ```
+
+  The value for a key is its latest `corrects` line, else the original.

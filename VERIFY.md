@@ -84,3 +84,29 @@
        "$pre" >/dev/null && echo "ALREADY CLOSED: $s"
    done
    ```
+
+## Market closes
+
+Each `key` appears once and is `m:<trade_date>:<symbol>`, or for a
+correction `<corrects>#c<n>` with `corrects` = `m:<trade_date>:<symbol>`;
+no weekend trade date:
+
+```sh
+cat market/*.jsonl | jq -r '.key' | sort | uniq -d | sed 's/^/DUPLICATE: /'
+cat market/*.jsonl | jq -r 'select((.corrects // .key) != "m:\(.trade_date):\(.symbol)") | "BAD KEY: \(.key)"'
+cat market/*.jsonl | jq -r 'select(.corrects and ((.key | sub("#c[1-9][0-9]*$"; "")) != .corrects or (.key | test("#c[1-9][0-9]*$") | not))) | "BAD CORRECTION KEY: \(.key)"'
+cat market/*.jsonl | jq -r 'select((.trade_date | strptime("%Y-%m-%d") | mktime | strftime("%u") | tonumber) > 5) | "WEEKEND: \(.key)"'
+```
+
+The value for a key is its latest `corrects` line, else the original.
+This prints the resolved value of every key (trade date, symbol, close,
+last bar):
+
+```sh
+cat market/*.jsonl | jq -s -r 'group_by(.corrects // .key)[] | max_by((.key | capture("#c(?<n>[0-9]+)$").n // "0") | tonumber) | "\(.trade_date) \(.symbol) \(.close) \(.last_bar_et)"'
+```
+
+The `market/` files are covered by the daily manifests like every other
+file (step 3 above). Their closes come from our own feed, not from the
+exchange: compare them with any public daily chart of the same contract;
+they should be close to, but not always equal to, the official settlement.
