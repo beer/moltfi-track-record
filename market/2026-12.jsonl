@@ -2,3 +2,4 @@
 {"type":"close","key":"m:2026-12-02:MNQZ6","trade_date":"2026-12-02","symbol":"MNQZ6","close":27376.75,"last_bar_et":"16:59","source":"moltfi-rithmic-1m"}
 {"type":"close","key":"m:2026-12-03:MNQZ6","trade_date":"2026-12-03","symbol":"MNQZ6","close":27656.0,"last_bar_et":"16:59","source":"moltfi-rithmic-1m"}
 {"type":"close","key":"m:2026-12-04:MNQZ6","trade_date":"2026-12-04","symbol":"MNQZ6","close":26925.25,"last_bar_et":"16:59","source":"moltfi-rithmic-1m"}
+{"type":"close","key":"m:2026-12-04:MNQZ6#c1","corrects":"m:2026-12-04:MNQZ6","trade_date":"2026-12-04","symbol":"MNQZ6","close":26921.5,"last_bar_et":"16:59","source":"moltfi-rithmic-1m"}
