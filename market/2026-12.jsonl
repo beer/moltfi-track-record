@@ -9,3 +9,5 @@
 {"type":"close","key":"m:2026-12-08:MNQZ6","trade_date":"2026-12-08","symbol":"MNQZ6","close":26685.75,"last_bar_et":"16:59","source":"moltfi-rithmic-1m"}
 {"type":"close","key":"m:2026-12-09:MNQH7","trade_date":"2026-12-09","symbol":"MNQH7","close":27209.75,"last_bar_et":"16:59","source":"moltfi-rithmic-1m"}
 {"type":"close","key":"m:2026-12-09:MNQZ6","trade_date":"2026-12-09","symbol":"MNQZ6","close":26925.5,"last_bar_et":"16:59","source":"moltfi-rithmic-1m"}
+{"type":"close","key":"m:2026-12-10:MNQH7","trade_date":"2026-12-10","symbol":"MNQH7","close":26212.25,"last_bar_et":"16:59","source":"moltfi-rithmic-1m"}
+{"type":"close","key":"m:2026-12-10:MNQZ6","trade_date":"2026-12-10","symbol":"MNQZ6","close":25930.5,"last_bar_et":"16:59","source":"moltfi-rithmic-1m"}
