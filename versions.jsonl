@@ -51,3 +51,7 @@
 {"type":"code","key":"c:f3eb36a0f8087368","runner":"Frigate","git_sha":"1bdde6231e3e9e0869522aeaa2cbdeff61b40cfd","process_started_utc":"2026-12-17T00:45:43.000Z"}
 {"type":"code","key":"c:e4760e4488166fd5","runner":"Galleon","git_sha":"1bdde6231e3e9e0869522aeaa2cbdeff61b40cfd","process_started_utc":"2026-12-17T00:46:46.000Z"}
 {"type":"code","key":"c:008c4f8f04632679","runner":"Schooner","git_sha":"1bdde6231e3e9e0869522aeaa2cbdeff61b40cfd","process_started_utc":"2026-12-17T00:48:51.000Z"}
+{"type":"code","key":"c:a530849beb35459b","runner":"Schooner","git_sha":"fec6156cb234be5370877518dcc173b3cc270337","process_started_utc":"2026-12-17T07:45:13.000Z"}
+{"type":"version","key":"v:52901fb8239d180b","runner":"Schooner","effective_utc":"2026-12-17T07:45:13.000Z","strategies":[{"strategy_id":1793,"spec_hash":"7cbb1abafa9bc5ff2f736034907e645dcd3d58bc26cb3cec389bbcb74c686881"}],"git_sha":"fec6156cb234be5370877518dcc173b3cc270337","basis":"history"}
+{"type":"code","key":"c:ae7bb23779e2eacb","runner":"Ballast","git_sha":"fec6156cb234be5370877518dcc173b3cc270337","process_started_utc":"2026-12-17T07:45:11.000Z"}
+{"type":"version","key":"v:29689337122aa05d","runner":"Ballast","effective_utc":"2026-12-17T07:45:11.000Z","strategies":[{"strategy_id":1798,"spec_hash":"25cdbd2f02594e9cc998cd06534ac8e43b80f0f4bdeee94e365bff2e084b2a99"}],"git_sha":"fec6156cb234be5370877518dcc173b3cc270337","basis":"history"}
