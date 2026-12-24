@@ -33,3 +33,4 @@
 {"type":"close","key":"m:2026-12-22:MNQH7#c1","corrects":"m:2026-12-22:MNQH7","trade_date":"2026-12-22","symbol":"MNQH7","close":27883.0,"last_bar_et":"16:59","source":"moltfi-rithmic-1m"}
 {"type":"close","key":"m:2026-12-23:MNQH7","trade_date":"2026-12-23","symbol":"MNQH7","close":28198.25,"last_bar_et":"16:59","source":"moltfi-rithmic-1m"}
 {"type":"close","key":"m:2026-12-23:MNQH7#c1","corrects":"m:2026-12-23:MNQH7","trade_date":"2026-12-23","symbol":"MNQH7","close":28199.5,"last_bar_et":"16:59","source":"moltfi-rithmic-1m"}
+{"type":"close","key":"m:2026-12-24:MNQH7","trade_date":"2026-12-24","symbol":"MNQH7","close":28247.25,"last_bar_et":"13:14","source":"moltfi-rithmic-1m"}
